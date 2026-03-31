@@ -125,6 +125,30 @@ variable "use_fargate_spot" {
   default     = false
 }
 
+variable "api_cpu" {
+  type        = number
+  description = "CPU units for API task"
+  default     = 1024
+}
+
+variable "api_memory" {
+  type        = number
+  description = "Memory (MiB) for API task"
+  default     = 2048
+}
+
+variable "web_cpu" {
+  type        = number
+  description = "CPU units for Web task"
+  default     = 256
+}
+
+variable "web_memory" {
+  type        = number
+  description = "Memory (MiB) for Web task"
+  default     = 512
+}
+
 # ---- ALB ----
 
 variable "alb_url" {

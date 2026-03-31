@@ -36,13 +36,13 @@ resource "aws_rds_cluster" "main" {
   master_username             = "dify"
   manage_master_user_password = true
   storage_encrypted           = true
-  enable_http_endpoint        = false
+  enable_http_endpoint        = true
   deletion_protection         = false
   skip_final_snapshot         = true
 
   serverlessv2_scaling_configuration {
     min_capacity = var.enable_aurora_scales_to_zero ? 0 : 0.5
-    max_capacity = 2.0
+    max_capacity = var.aurora_max_capacity
   }
 
   db_subnet_group_name            = aws_db_subnet_group.main.name

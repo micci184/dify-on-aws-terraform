@@ -118,6 +118,12 @@ Key variables in `terraform.tfvars` (see `variables.tf` for the full list):
 | `use_fargate_spot` | `false` | Use Fargate Spot for cost savings |
 | `setup_email` | `false` | Configure SES email (requires `domain_name`) |
 | `allowed_ipv4_cidrs` | `[]` | IP allowlist for WAF (empty = allow all) |
+| `api_cpu` | `1024` | CPU units for API task (1024 = 1 vCPU) |
+| `api_memory` | `2048` | Memory (MiB) for API task |
+| `web_cpu` | `256` | CPU units for Web task (256 = 0.25 vCPU) |
+| `web_memory` | `512` | Memory (MiB) for Web task |
+| `nat_instance_type` | `t4g.nano` | EC2 instance type for NAT instance |
+| `aurora_max_capacity` | `2.0` | Maximum ACU for Aurora Serverless v2 |
 
 ### Minimal Cost Configuration
 

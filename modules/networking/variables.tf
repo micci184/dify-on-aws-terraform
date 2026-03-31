@@ -16,6 +16,12 @@ variable "use_nat_instance" {
   default     = false
 }
 
+variable "nat_instance_type" {
+  type        = string
+  description = "EC2 instance type for the NAT instance."
+  default     = "t4g.nano"
+}
+
 variable "aws_region" {
   type        = string
   description = "AWS region for deployment."

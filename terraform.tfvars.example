@@ -9,6 +9,16 @@ aws_region = "us-east-1"
 dify_image_tag               = "1.13.3"
 dify_plugin_daemon_image_tag = "0.5.4-local"
 
+# ------------------------------------------------------------------------------
+# Resource sizing
+# ------------------------------------------------------------------------------
+# api_cpu              = 1024     # CPU units for API task (1024 = 1 vCPU)
+# api_memory           = 2048     # Memory (MiB) for API task
+# web_cpu              = 256      # CPU units for Web task (256 = 0.25 vCPU)
+# web_memory           = 512      # Memory (MiB) for Web task
+# nat_instance_type    = "t4g.nano"
+# aurora_max_capacity  = 2.0      # Maximum ACU for Aurora Serverless v2
+
 # use_nat_instance            = true   # $3/month vs $33/month for NAT Gateway
 # enable_aurora_scales_to_zero = true  # Aurora pauses when idle (~10s cold start)
 # is_redis_multi_az           = false  # Single AZ (no failover replica)

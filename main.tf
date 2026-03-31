@@ -5,10 +5,11 @@
 module "networking" {
   source = "./modules/networking"
 
-  vpc_id           = var.vpc_id
-  vpc_isolated     = var.vpc_isolated
-  use_nat_instance = var.use_nat_instance
-  aws_region       = var.aws_region
+  vpc_id            = var.vpc_id
+  vpc_isolated      = var.vpc_isolated
+  use_nat_instance  = var.use_nat_instance
+  nat_instance_type = var.nat_instance_type
+  aws_region        = var.aws_region
 }
 
 # ============================================================
@@ -44,6 +45,7 @@ module "database" {
   private_subnet_ids           = module.networking.private_subnet_ids
   rds_security_group_id        = module.security.rds_security_group_id
   enable_aurora_scales_to_zero = var.enable_aurora_scales_to_zero
+  aurora_max_capacity          = var.aurora_max_capacity
   aws_region                   = var.aws_region
 }
 
@@ -230,6 +232,12 @@ module "ecs" {
   # Feature flags
   allow_any_syscalls = var.allow_any_syscalls
   use_fargate_spot   = var.use_fargate_spot
+
+  # Task sizing
+  api_cpu    = var.api_cpu
+  api_memory = var.api_memory
+  web_cpu    = var.web_cpu
+  web_memory = var.web_memory
 
   # ALB
   alb_url                    = local.dify_url

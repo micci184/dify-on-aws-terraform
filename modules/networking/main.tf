@@ -211,7 +211,7 @@ resource "aws_instance" "nat" {
   count = local.is_standard && var.use_nat_instance ? 1 : 0
 
   ami                         = data.aws_ssm_parameter.al2023_arm64[0].value
-  instance_type               = "t4g.nano"
+  instance_type               = var.nat_instance_type
   subnet_id                   = aws_subnet.public[0].id
   source_dest_check           = false
   associate_public_ip_address = true

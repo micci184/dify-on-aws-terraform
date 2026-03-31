@@ -36,6 +36,12 @@ variable "use_nat_instance" {
   default     = false
 }
 
+variable "nat_instance_type" {
+  type        = string
+  description = "EC2 instance type for the NAT instance. Only used when use_nat_instance is true."
+  default     = "t4g.nano"
+}
+
 # ---- Domain ----
 
 variable "domain_name" {
@@ -58,6 +64,12 @@ variable "enable_aurora_scales_to_zero" {
   default     = false
 }
 
+variable "aurora_max_capacity" {
+  type        = number
+  description = "Maximum ACU capacity for Aurora Serverless v2."
+  default     = 2.0
+}
+
 # ---- Cache ----
 
 variable "is_redis_multi_az" {
@@ -72,6 +84,30 @@ variable "use_fargate_spot" {
   type        = bool
   description = "Use Fargate Spot capacity (may be interrupted). Recommended for non-critical use."
   default     = false
+}
+
+variable "api_cpu" {
+  type        = number
+  description = "CPU units for API task (1024 = 1 vCPU)."
+  default     = 1024
+}
+
+variable "api_memory" {
+  type        = number
+  description = "Memory (MiB) for API task."
+  default     = 2048
+}
+
+variable "web_cpu" {
+  type        = number
+  description = "CPU units for Web task (256 = 0.25 vCPU)."
+  default     = 256
+}
+
+variable "web_memory" {
+  type        = number
+  description = "Memory (MiB) for Web task."
+  default     = 512
 }
 
 variable "dify_image_tag" {

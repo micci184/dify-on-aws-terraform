@@ -14,6 +14,12 @@ variable "enable_aurora_scales_to_zero" {
   default     = false
 }
 
+variable "aurora_max_capacity" {
+  type        = number
+  description = "Maximum ACU capacity for Aurora Serverless v2."
+  default     = 2.0
+}
+
 variable "aws_region" {
   type        = string
   description = "AWS region"
