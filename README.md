@@ -107,7 +107,7 @@ Key variables in `terraform.tfvars` (see `variables.tf` for the full list):
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `aws_region` | `us-west-2` | AWS region for deployment |
+| `aws_region` | `us-east-1` | AWS region for deployment |
 | `dify_image_tag` | `1.13.3` | Dify container image version |
 | `use_cloudfront` | `true` | Enable CloudFront CDN |
 | `domain_name` | `null` | Route 53 domain (enables HTTPS + custom domain) |

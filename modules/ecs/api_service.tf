@@ -309,7 +309,7 @@ resource "aws_ecs_task_definition" "api" {
       portMappings = [{ containerPort = local.ext_kb_port }]
       environment = [
         { name = "BEARER_TOKEN", value = "dummy-key" },
-        { name = "BEDROCK_REGION", value = "us-west-2" },
+        { name = "BEDROCK_REGION", value = "us-east-1" },
       ]
       logConfiguration = {
         logDriver = "awslogs"
