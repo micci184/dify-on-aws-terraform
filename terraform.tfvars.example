@@ -7,7 +7,7 @@ aws_region = "us-east-1"
 
 # Dify version
 dify_image_tag               = "1.13.3"
-dify_plugin_daemon_image_tag = "0.5.4-local"
+dify_plugin_daemon_image_tag = "0.5.3-local"
 
 # ------------------------------------------------------------------------------
 # Resource sizing

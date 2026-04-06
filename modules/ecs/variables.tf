@@ -92,7 +92,7 @@ variable "dify_sandbox_image_tag" {
 variable "dify_plugin_daemon_image_tag" {
   type        = string
   description = "Image tag for dify-plugin-daemon"
-  default     = "0.5.4-local"
+  default     = "0.5.3-local"
 }
 
 variable "custom_ecr_repository_name" {
